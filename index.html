@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoL Esports Data Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>LoL Esports Data Analyzer</h1>
+        <p>Analysez les données des matchs de League of Legends</p>
+      </header>
+
+      <div class="upload-section">
+        <input type="file" id="csvFile" accept=".csv" />
+        <button id="loadData">Charger les données</button>
+      </div>
+
+      <div class="filters">
+        <div class="filter-group">
+          <label for="dateStart">Date de début:</label>
+          <input type="date" id="dateStart" />
+        </div>
+        <div class="filter-group">
+          <label for="dateEnd">Date de fin:</label>
+          <input type="date" id="dateEnd" />
+        </div>
+        <div class="filter-group">
+          <label for="teamFilter">Équipe:</label>
+          <select id="teamFilter">
+            <option value="">Toutes les équipes</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="championFilter">Champion:</label>
+          <select id="championFilter">
+            <option value="">Tous les champions</option>
+          </select>
+        </div>
+        <button id="applyFilters">Appliquer les filtres</button>
+        <button id="resetFilters">Réinitialiser</button>
+      </div>
+
+      <div class="comparison-section">
+        <h3>Comparaison par période</h3>
+        <div class="comparison-filters">
+          <div class="period-group">
+            <h4>Période 1</h4>
+            <div class="filter-group">
+              <label for="period1Start">Date de début:</label>
+              <input type="date" id="period1Start" />
+            </div>
+            <div class="filter-group">
+              <label for="period1End">Date de fin:</label>
+              <input type="date" id="period1End" />
+            </div>
+          </div>
+          <div class="period-group">
+            <h4>Période 2</h4>
+            <div class="filter-group">
+              <label for="period2Start">Date de début:</label>
+              <input type="date" id="period2Start" />
+            </div>
+            <div class="filter-group">
+              <label for="period2End">Date de fin:</label>
+              <input type="date" id="period2End" />
+            </div>
+          </div>
+          <div class="comparison-controls">
+            <div class="filter-group">
+              <label for="comparisonTeamFilter">Équipe:</label>
+              <select id="comparisonTeamFilter">
+                <option value="">Toutes les équipes</option>
+              </select>
+            </div>
+            <button id="comparePeriods">Comparer les périodes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Champions les plus pickés (avec Win Rate)</h3>
+            <div id="topPicks"></div>
+          </div>
+          <div class="stat-card">
+            <h3>Statistiques générales</h3>
+            <div id="generalStats"></div>
+          </div>
+        </div>
+
+        <div class="comparison-results" style="display: none">
+          <h3>Comparaison des périodes</h3>
+          <div class="comparison-grid">
+            <div class="comparison-card">
+              <h4>Période 1</h4>
+              <div id="period1Results"></div>
+            </div>
+            <div class="comparison-card">
+              <h4>Période 2</h4>
+              <div id="period2Results"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-table">
+          <h3>Données filtrées</h3>
+          <div class="table-container">
+            <table id="dataTable">
+              <thead>
+                <tr id="tableHeader"></tr>
+              </thead>
+              <tbody id="tableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
